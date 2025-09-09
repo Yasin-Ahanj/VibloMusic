@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class UserMusic extends Model
+{
+    protected $table = 'user_music';
+
+    protected $fillable = [
+        'user_id',
+        'music_id',
+        'count',
+        'created_at',
+        'updated_at',
+    ];
+}
