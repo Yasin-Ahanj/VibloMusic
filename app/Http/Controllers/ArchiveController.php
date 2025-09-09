@@ -85,6 +85,16 @@ class ArchiveController extends Controller
         return response()->json(['ok' => true, 'archives' => $archive]);
     }
 
-    //TODO: musics of archive(me and my friends)
-    //TODO: musics list - remove - move - signle music
+    public function getListOfFriendsArchive($id)
+    {
+        $user = Auth::user();
+        $friendRel = UserFriendship::find($id);
+        $friendId = $friendRel->user_id == $user->id ? $friendRel->friend_id : throw new \Exception('user tried to access friend archive list of other user');
+        $archive = Archive::where('user_id', $friendId)
+            ->where('is_private', 0)
+            ->get();
+        return response()->json(['ok' => true, 'archives' => $archive]);
+    }
+
+
 }
